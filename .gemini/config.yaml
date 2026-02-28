@@ -1,0 +1,34 @@
+# Конфигурация Gemini Code Assist для ToDeskAI Releases
+# Документация: https://developers.google.com/gemini-code-assist/docs/customize-gemini-behavior-github
+
+have_fun: false
+
+# Язык ответов — ТОЛЬКО русский
+custom_instructions: "ВСЕГДА отвечай ТОЛЬКО НА РУССКОМ ЯЗЫКЕ. Все комментарии к PR, саммари, ревью и любой текст — на русском. Технические термины и идентификаторы кода оставляй на английском."
+
+memory_config:
+  disabled: false
+
+code_review:
+  disable: false
+  # Минимальная серьёзность комментариев: LOW, MEDIUM, HIGH, CRITICAL
+  comment_severity_threshold: LOW
+  # Максимум комментариев на PR (-1 = без лимита)
+  max_review_comments: -1
+  pull_request_opened:
+    # Показывать справку при открытии PR
+    help: false
+    # Автоматический саммари PR
+    summary: false
+    # Автоматическое ревью кода
+    code_review: true
+    # Ревьюить также draft PR
+    include_drafts: true
+
+# Игнорируемые файлы (glob-паттерны)
+ignore_patterns:
+  - "*.lock"
+  - "*.dmg"
+  - "*.app"
+  - "*.zip"
+  - "*.tar.gz"
